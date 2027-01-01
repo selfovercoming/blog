@@ -2,9 +2,12 @@
 
 import React from 'react';
 import { useEffect, useRef } from 'react';
+import { themeEffect } from '@/app/theme-effect';
+import { useLang } from '@/app/lang';
 
 export default function Comments() {
   const ref = useRef<HTMLDivElement>(null);
+  const lang = useLang();
 
   useEffect(() => {
     const script = document.createElement('script');
@@ -19,14 +22,11 @@ export default function Comments() {
     script.setAttribute('data-reactions-enabled', '1');
     script.setAttribute('data-emit-metadata', '0');
     script.setAttribute('data-input-position', 'bottom');
-    script.setAttribute('data-lang', 'ko');
+    script.setAttribute('data-lang', document.documentElement.lang);
     script.setAttribute('data-loading', 'lazy');
     script.setAttribute('crossorigin', 'anonymous');
 
-    if (typeof window !== 'undefined') {
-      const theme = localStorage.getItem('theme') || 'dark';
-      script.setAttribute('data-theme', theme);
-    }
+    script.setAttribute('data-theme', themeEffect());
 
     try {
       ref.current?.appendChild(script);
@@ -35,16 +35,14 @@ export default function Comments() {
     }
   }, []);
 
-  const changeGiscusTheme = (theme: string) => {
+  const configureGiscus = (config: { theme?: string; lang?: string }) => {
     const iframe = document.querySelector<HTMLIFrameElement>(
       'iframe.giscus-frame'
     );
     iframe?.contentWindow?.postMessage(
       {
         giscus: {
-          setConfig: {
-            theme: theme,
-          },
+          setConfig: config,
         },
       },
       'https://giscus.app'
@@ -53,15 +51,15 @@ export default function Comments() {
 
   useEffect(() => {
     const handleStorageChange = (event: StorageEvent) => {
-      if (event.key) {
-        changeGiscusTheme(event.key);
-      }
+      if (event.key === 'theme') configureGiscus({ theme: themeEffect() });
     };
     window.addEventListener('storage', handleStorageChange);
     return () => {
       window.removeEventListener('storage', handleStorageChange);
     };
   }, []);
+
+  useEffect(() => configureGiscus({ lang }), [lang]);
 
   return <div ref={ref}></div>;
 }

@@ -16,6 +16,7 @@ import { Caption } from 'app/(post)/components/caption';
 import { Callout } from 'app/(post)/components/callout';
 import { YouTube } from 'app/(post)/components/youtube';
 import { Ref, FootNotes, FootNote } from 'app/(post)/components/footnotes';
+import { Ko, En } from 'app/t';
 import { Blockquote as blockquote } from 'app/(post)/components/blockquote';
 
 export function useMDXComponents(components: {
@@ -36,6 +37,8 @@ export function useMDXComponents(components: {
     pre: Snippet,
     img: Image,
     blockquote,
+    Ko,
+    En,
     Tweet,
     Image,
     Figure,

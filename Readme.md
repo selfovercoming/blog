@@ -1,4 +1,4 @@
-# 나의 언어
+# selfovercoming
 
 `yumin.vercel.app`의 소스코드 입니다.
 

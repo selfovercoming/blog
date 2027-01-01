@@ -1,22 +1,20 @@
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './globals.css';
 
-import { Inter } from 'next/font/google';
 import { themeEffect } from './theme-effect';
+import { langEffect } from './lang-effect';
 import { Analytics } from './analytics';
 import { Header } from './header';
 import { Footer } from './footer';
-import { doge } from './doge';
-
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
-  title: '나의 언어 | 정유민 블로그',
+  title: 'selfovercoming',
   description: 'Yumin Jung, Software Engineer.',
   openGraph: {
-    title: '나의 언어',
+    title: 'selfovercoming',
     description: 'Yumin Jung, Software Engineer.',
     url: 'https://yumin.vercel.app',
-    siteName: '나의 언어',
+    siteName: 'selfovercoming',
     images: ['/opengraph-image'],
   },
   twitter: {
@@ -37,15 +35,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${inter.className} antialiased`}
-      suppressHydrationWarning={true}
-    >
+    <html lang="ko" suppressHydrationWarning={true}>
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(${themeEffect.toString()})();(${doge.toString()})();`,
+            __html: `(${themeEffect.toString()})();(${langEffect.toString()})();`,
           }}
         />
       </head>

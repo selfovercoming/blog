@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Pretendard Variable', sans-serif;
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     -webkit-tap-highlight-color: transparent;
     color-scheme: light;
@@ -18,13 +18,19 @@
     @apply bg-[#1C1C1C];
   }
 
-  :root.pause-transitions * {
-    transition-duration: 0ms !important;
+  /* wrap Korean between words, not in the middle of them */
+  body {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
-  @supports (font-variation-settings: normal) {
-    :root {
-      font-family: 'Inter var', sans-serif;
-    }
+  /* pages contain both languages; show the chosen one */
+  :root[lang='en'] [data-t='ko'],
+  :root:not([lang='en']) [data-t='en'] {
+    display: none;
+  }
+
+  :root.pause-transitions * {
+    transition-duration: 0ms !important;
   }
 }

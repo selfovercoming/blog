@@ -1,27 +1,62 @@
-import { A } from './(post)/components/a';
-import Image from 'next/image';
+const links = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/selfovercoming',
+    icon: (
+      <path
+        fill="currentColor"
+        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+      />
+    ),
+  },
+  {
+    label: 'Strava',
+    href: 'https://www.strava.com/athletes/yumin-jung',
+    icon: (
+      <path
+        fill="currentColor"
+        d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"
+      />
+    ),
+  },
+  {
+    label: 'RSS',
+    href: '/atom',
+    icon: (
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2.5}
+        strokeLinecap="round"
+      >
+        <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </g>
+    ),
+  },
+];
 
 export function Footer() {
   return (
-    <footer className="p-6 pb-6 flex text-xs text-center mt-3 dark:text-gray-400 text-gray-500 font-mono">
-      <Image
-        src="https://avatar.vercel.sh/yumin-jung?rounded=60"
-        alt="yumin-jung"
-        width={16}
-        height={16}
-      />
-      <div className="grow text-left ml-2">
-        Yumin Jung (
-        <A target="_blank" href="http://www.strava.com/athletes/yumin-jung">
-          Strava
-        </A>
-        )
-      </div>
-      <div>
-        <A target="_blank" href="https://github.com/selfovercoming/blog">
-          Source
-        </A>
-      </div>
+    <footer className="flex items-center justify-between p-6 text-xs text-gray-500 dark:text-gray-400">
+      <span>© selfovercoming</span>
+      <nav className="flex -mr-3">
+        {links.map(({ label, href, icon }) => (
+          <a
+            key={label}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={label}
+            title={label}
+            className="p-3 transition-colors hover:text-gray-900 dark:hover:text-gray-100"
+          >
+            <svg width={16} height={16} viewBox="0 0 24 24" aria-hidden>
+              {icon}
+            </svg>
+          </a>
+        ))}
+      </nav>
     </footer>
   );
 }

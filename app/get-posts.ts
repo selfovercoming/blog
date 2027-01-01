@@ -1,29 +1,30 @@
 import postsData from './posts.json';
-import redis from './redis';
-import commaNumber from 'comma-number';
 
 export type Post = {
   id: string;
-  date: string;
   title: string;
-  views: number;
-  viewsFormatted: string;
+  titleEn: string;
+  date: string;
+  dateFormatted: string;
+  dateFormattedEn: string;
+  year: number;
+  href: string;
 };
 
-// shape of the HSET in redis
-type Views = {
-  [key: string]: string;
-};
+const formatter = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long' });
+const formatterEn = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
 
-export const getPosts = async () => {
-  const allViews: null | Views = await redis.hgetall('views');
-  const posts = postsData.posts.map((post): Post => {
-    const views = Number(allViews?.[post.id] ?? 0);
-    return {
-      ...post,
-      views,
-      viewsFormatted: commaNumber(views),
-    };
-  });
-  return posts;
-};
+// newest first
+export const getPosts = (): Post[] =>
+  postsData.posts
+    .map((post) => {
+      const date = new Date(post.date);
+      return {
+        ...post,
+        dateFormatted: formatter.format(date),
+        dateFormattedEn: formatterEn.format(date),
+        year: date.getFullYear(),
+        href: `/${date.getFullYear()}/${post.id}`,
+      };
+    })
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

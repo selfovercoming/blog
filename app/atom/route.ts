@@ -7,16 +7,14 @@ const escapeXml = (s: string) =>
 
 export async function GET() {
   const max = 100; // max returned posts
-  // posts.json is oldest-first; feeds want newest-first with ISO dates
-  const posts = (await getPosts())
+  const posts = getPosts()
     .map((post) => ({ ...post, time: new Date(post.date) }))
-    .sort((a, b) => b.time.getTime() - a.time.getTime())
     .slice(0, max);
 
   return new Response(
     `<?xml version="1.0" encoding="utf-8"?>
   <feed xmlns="http://www.w3.org/2005/Atom">
-    <title>Yumin Jung</title>
+    <title>selfovercoming</title>
     <subtitle>Blog</subtitle>
     <link href="${SITE}/atom" rel="self"/>
     <link href="${SITE}/"/>
@@ -28,7 +26,7 @@ export async function GET() {
     </author>
     ${posts
       .map((post) => {
-        const url = `${SITE}/${post.time.getFullYear()}/${post.id}`;
+        const url = SITE + post.href;
         return `
         <entry>
           <id>${url}</id>

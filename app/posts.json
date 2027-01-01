@@ -3,52 +3,26 @@
     {
       "id": "sub3",
       "date": "Nov 7, 2024",
-      "title": "Sub3"
+      "title": "Sub3",
+      "titleEn": "Sub3"
     },
     {
       "id": "coffee",
       "date": "Nov 12, 2024",
-      "title": "커피"
+      "title": "커피",
+      "titleEn": "Coffee"
     },
     {
       "id": "how-to-stop-worrying-and-start-living",
       "date": "Nov 25, 2024",
-      "title": "자기관리론"
+      "title": "자기관리론",
+      "titleEn": "How to Stop Worrying and Start Living"
     },
     {
       "id": "farewell",
       "date": "Dec 17, 2024",
-      "title": "Farewell"
-    },
-    {
-      "id": "what-i-learned-in-2024",
-      "date": "Dec 23, 2024",
-      "title": "2024년에 알게 된 것들"
-    },
-    {
-      "id": "first-broadcast-experience",
-      "date": "Jan 1, 2025",
-      "title": "첫 방송"
-    },
-    {
-      "id": "blood-donation-alt",
-      "date": "Feb 11, 2025",
-      "title": "헌혈"
-    },
-    {
-      "id": "goodreads",
-      "date": "Mar 22, 2025",
-      "title": "Goodreads"
-    },
-    {
-      "id": "ios-reverse-string",
-      "date": "May 23, 2025",
-      "title": "[iOS] 문자열 뒤집기"
-    },
-    {
-      "id": "app-store-promotion-text",
-      "date": "June 13, 2025",
-      "title": "App Store 프로모션 텍스트는 어떻게 써야될까?"
+      "title": "Farewell",
+      "titleEn": "Farewell"
     }
   ]
 }

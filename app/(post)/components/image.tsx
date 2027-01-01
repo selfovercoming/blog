@@ -61,7 +61,7 @@ export async function Image({
     let dividedBy = 100;
 
     if ('string' === typeof originalAlt) {
-      const match = originalAlt.match(/(.*) (\[(\d+)%\])?$/);
+      const match = originalAlt.match(/^(.*?)( \[(\d+)%\])?$/);
       if (match != null) {
         alt = match[1];
         dividedBy = match[3] ? parseInt(match[3]) : 100;
