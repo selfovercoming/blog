@@ -18,7 +18,7 @@ export function Footer() {
         )
       </div>
       <div>
-        <A target="_blank" href="https://github.com/yumin-jung/blog">
+        <A target="_blank" href="https://github.com/selfovercoming/blog">
           Source
         </A>
       </div>

@@ -10,7 +10,7 @@ export default function Comments() {
     const script = document.createElement('script');
     script.async = true;
     script.setAttribute('src', 'https://giscus.app/client.js');
-    script.setAttribute('data-repo', 'yumin-jung/blog');
+    script.setAttribute('data-repo', 'selfovercoming/blog');
     script.setAttribute('data-repo-id', 'R_kgDONLudmQ');
     script.setAttribute('data-category', 'General');
     script.setAttribute('data-category-id', 'DIC_kwDONLudmc4CkFWi');
