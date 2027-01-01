@@ -44,7 +44,7 @@ export async function GET(_req: Request, props) {
             Yumin Jung
           </div>
           <div tw="grow" />
-          <div tw="text-[28px]">yumin.blog</div>
+          <div tw="text-[28px]">yumin.vercel.app</div>
         </header>
 
         <main tw="flex grow pb-3 flex-col items-center justify-center">

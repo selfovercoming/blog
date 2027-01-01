@@ -21,7 +21,7 @@ export default function LinkHead({ params }: { params: { id: string } }) {
       />
       <meta
         property="og:image"
-        content={`https://yumin.blog/og/${link.image}`}
+        content={`https://yumin.vercel.app/og/${link.image}`}
       />
     </>
   );

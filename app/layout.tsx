@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     title: '나의 언어',
     description: 'Yumin Jung, Software Engineer.',
-    url: 'https://yumin.blog',
+    url: 'https://yumin.vercel.app',
     siteName: '나의 언어',
     images: ['/opengraph-image'],
   },
@@ -24,7 +24,7 @@ export const metadata = {
     site: '@yumin_jung_',
     creator: '@yumin_jung_',
   },
-  metadataBase: new URL('https://yumin.blog'),
+  metadataBase: new URL('https://yumin.vercel.app'),
 };
 
 export const viewport = {

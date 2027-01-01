@@ -29,7 +29,7 @@ export async function GET() {
             Yumin Jung
           </div>
           <div tw="grow" />
-          <div tw="text-[28px]">yumin.blog</div>
+          <div tw="text-[28px]">yumin.vercel.app</div>
         </header>
 
         <main tw="flex mt-10 flex-col w-full" style={font('Roboto Mono 400')}>

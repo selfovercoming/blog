@@ -1,6 +1,6 @@
 {
   "name": "yumin-blog",
-  "description": "yumin.blog",
+  "description": "yumin.vercel.app",
   "license": "MIT",
   "scripts": {
     "build": "next build",
