@@ -40,7 +40,7 @@ export function Footer() {
   return (
     <footer className="flex items-center justify-between p-6 text-xs text-gray-500 dark:text-gray-400">
       <span>© selfovercoming</span>
-      <nav className="flex -mr-3">
+      <nav className="flex -mr-2">
         {links.map(({ label, href, icon }) => (
           <a
             key={label}
@@ -49,7 +49,7 @@ export function Footer() {
             rel="noreferrer"
             aria-label={label}
             title={label}
-            className="p-3 transition-colors hover:text-gray-900 dark:hover:text-gray-100"
+            className="px-2 py-3 transition-colors hover:text-gray-900 dark:hover:text-gray-100"
           >
             <svg width={16} height={16} viewBox="0 0 24 24" aria-hidden>
               {icon}
