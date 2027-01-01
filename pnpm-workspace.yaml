@@ -1,0 +1,17 @@
+# pnpm 11+ reads these settings here instead of the "pnpm" field in package.json.
+# pnpm 9 rejects this file without a packages list.
+packages:
+  - .
+
+overrides:
+  '@types/react': npm:types-react@19.0.0-rc.1
+  '@types/react-dom': npm:types-react-dom@19.0.0-rc.1
+
+peerDependencyRules:
+  ignoreMissing:
+    - webpack
+    - '@mdx-js/loader'
+
+# sharp ships prebuilt binaries; its install script is not needed.
+allowBuilds:
+  sharp: false
